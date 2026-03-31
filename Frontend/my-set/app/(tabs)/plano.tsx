@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import DayPlanItem from '@/components/DayPlanItem';
 import ImbalanceAlert from '@/components/ImbalanceAlert';
@@ -7,23 +7,61 @@ import MuscleBalanceBar from '@/components/MuscleBalanceBar';
 import Colors from '@/constants/Colors';
 import { BorderRadius, Spacing } from '@/constants/spacing';
 import { FontSizes, FontWeights } from '@/constants/typography';
-import { weekPlan, muscleBalance } from '@/data/mockData';
+import { weekPlan, muscleBalance, workoutPlans, DayPlan } from '@/data/mockData';
 
 export default function PlanoScreen() {
+  const [plan, setPlan] = useState<DayPlan[]>(weekPlan.map(p => ({ ...p })));
+  const [viewMode, setViewMode] = useState<'semanal' | 'mensal'>('semanal');
+
+  const availableWorkouts = workoutPlans.map(wp => wp.name);
+
+  const handleChangeWorkout = (dayOfWeek: string, workoutName: string | null) => {
+    setPlan(prev =>
+      prev.map(p =>
+        p.dayOfWeek === dayOfWeek
+          ? { ...p, workout: workoutName, isScheduled: workoutName !== null }
+          : p
+      )
+    );
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <Text style={styles.title}>
-            Planejamento <Text style={styles.titleAccent}>Semanal</Text>
+            Planejamento <Text style={styles.titleAccent}>{viewMode === 'semanal' ? 'Semanal' : 'Mensal'}</Text>
           </Text>
           <Text style={styles.subtitle}>20-26 Fev, 2026</Text>
         </View>
 
+        {/* Toggle Semanal / Mensal */}
+        <View style={styles.toggleRow}>
+          <TouchableOpacity
+            style={[styles.toggleBtn, viewMode === 'semanal' && styles.toggleBtnActive]}
+            onPress={() => setViewMode('semanal')}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.toggleText, viewMode === 'semanal' && styles.toggleTextActive]}>Semanal</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.toggleBtn, viewMode === 'mensal' && styles.toggleBtnActive]}
+            onPress={() => setViewMode('mensal')}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.toggleText, viewMode === 'mensal' && styles.toggleTextActive]}>Mensal</Text>
+          </TouchableOpacity>
+        </View>
+
         <View style={styles.weekContainer}>
-          {weekPlan.map((plan, index) => (
-            <DayPlanItem key={index} plan={plan} />
+          {plan.map((dayPlan, index) => (
+            <DayPlanItem
+              key={index}
+              plan={dayPlan}
+              onChangeWorkout={handleChangeWorkout}
+              availableWorkouts={availableWorkouts}
+            />
           ))}
         </View>
 
@@ -51,7 +89,7 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: Spacing.lg,
     paddingTop: 60,
-    paddingBottom: Spacing.lg,
+    paddingBottom: Spacing.sm,
   },
   title: {
     color: Colors.textPrimary,
@@ -65,6 +103,32 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     fontSize: FontSizes.sm,
     marginTop: 4,
+  },
+  toggleRow: {
+    flexDirection: 'row',
+    marginHorizontal: Spacing.lg,
+    marginVertical: Spacing.lg,
+    backgroundColor: Colors.backgroundCard,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    overflow: 'hidden',
+  },
+  toggleBtn: {
+    flex: 1,
+    paddingVertical: Spacing.md,
+    alignItems: 'center',
+  },
+  toggleBtnActive: {
+    backgroundColor: Colors.primary,
+  },
+  toggleText: {
+    color: Colors.textSecondary,
+    fontSize: FontSizes.sm,
+    fontWeight: FontWeights.semibold,
+  },
+  toggleTextActive: {
+    color: Colors.textPrimary,
   },
   weekContainer: {
     backgroundColor: Colors.backgroundCard,

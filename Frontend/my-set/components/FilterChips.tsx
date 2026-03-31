@@ -40,7 +40,9 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: Spacing.lg,
     gap: Spacing.sm,
-    marginBottom: Spacing.xl,
+    marginBottom: Spacing.lg,
+    height: 38,
+    alignItems: 'center',
   },
   chip: {
     paddingHorizontal: Spacing.lg,
@@ -49,6 +51,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundCard,
     borderWidth: 1,
     borderColor: Colors.border,
+    height: 34,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   chipActive: {
     backgroundColor: Colors.primary,
@@ -58,6 +63,7 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     fontSize: FontSizes.sm,
     fontWeight: FontWeights.medium,
+    lineHeight: 18,
   },
   chipTextActive: {
     color: Colors.textPrimary,

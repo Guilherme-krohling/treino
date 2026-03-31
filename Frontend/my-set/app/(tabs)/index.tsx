@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useRouter } from 'expo-router';
 import StreakRing from '@/components/StreakRing';
 import WeekCalendar from '@/components/WeekCalendar';
 import WorkoutCard from '@/components/WorkoutCard';
@@ -12,6 +13,12 @@ import { FontSizes, FontWeights } from '@/constants/typography';
 import { userProfile, weekDays, todayWorkout, insightData, volumeData, weeklyVolume } from '@/data/mockData';
 
 export default function HomeScreen() {
+  const router = useRouter();
+
+  const handleStartWorkout = () => {
+    router.push('/treino');
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
@@ -41,6 +48,7 @@ export default function HomeScreen() {
           estimatedMinutes={todayWorkout.estimatedMinutes}
           tags={todayWorkout.tags}
           extraTags={todayWorkout.extraTags}
+          onStartWorkout={handleStartWorkout}
         />
 
         {/* Insight Card */}

@@ -12,9 +12,10 @@ interface WorkoutCardProps {
   estimatedMinutes: number;
   tags: string[];
   extraTags: number;
+  onStartWorkout?: () => void;
 }
 
-export default function WorkoutCard({ name, emoji, exerciseCount, estimatedMinutes, tags, extraTags }: WorkoutCardProps) {
+export default function WorkoutCard({ name, emoji, exerciseCount, estimatedMinutes, tags, extraTags, onStartWorkout }: WorkoutCardProps) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -42,7 +43,7 @@ export default function WorkoutCard({ name, emoji, exerciseCount, estimatedMinut
         )}
       </View>
 
-      <TouchableOpacity style={styles.button} activeOpacity={0.8}>
+      <TouchableOpacity style={styles.button} activeOpacity={0.8} onPress={onStartWorkout}>
         <Text style={styles.buttonText}>Iniciar Treino</Text>
         <FontAwesome name="chevron-right" size={14} color={Colors.textPrimary} />
       </TouchableOpacity>

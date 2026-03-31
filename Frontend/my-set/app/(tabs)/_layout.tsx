@@ -66,6 +66,13 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => <TabBarIcon name="book" color={color} focused={focused} />,
         }}
       />
+      <Tabs.Screen
+        name="mais"
+        options={{
+          title: 'Mais',
+          tabBarIcon: ({ color, focused }) => <TabBarIcon name="bars" color={color} focused={focused} />,
+        }}
+      />
     </Tabs>
   );
 }
